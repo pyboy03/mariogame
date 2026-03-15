@@ -1,0 +1,230 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87ceeb, #ffffff);
+}
+
+/* SCREEN */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* TITLE ANIMATION */
+.game-title {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: float 2s ease-in-out infinite;
+    text-shadow: 0 0 15px rgba(255, 165, 0, 0.7);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* BUTTON STYLE */
+.menu-btn {
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    border: none;
+    background: #ff9800;
+    color: white;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 5px 0 #c77700;
+}
+
+.menu-btn:hover {
+    background: #ffa726;
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.menu-btn:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+.hint {
+    margin-top: 15px;
+    opacity: 0.8;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+}
+
+/* CLOUD ANIMATION */
+.cloud {
+    position: absolute;
+    top: 80px;
+    width: 200px;
+    height: 60px;
+    background: white;
+    border-radius: 50px;
+    animation: moveCloud 30s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 100px;
+    height: 100px;
+    top: -40px;
+    left: 20px;
+}
+
+.cloud::after {
+    width: 80px;
+    height: 80px;
+    top: -30px;
+    left: 90px;
+}
+
+.cloud2 {
+    top: 200px;
+    animation-duration: 45s;
+}
+
+@keyframes moveCloud {
+    0% {
+        left: -250px;
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+.music-btn {
+    margin-top: 15px;
+    background: #4caf50;
+    box-shadow: 0 5px 0 #2e7d32;
+}
+
+.music-btn:hover {
+    background: #66bb6a;
+}
+
+
+#gameCanvas {
+    display: block;
+}
+
+.dialogue-box {
+
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    background: #ffffff;
+    border: 6px solid #222;
+    border-radius: 12px;
+
+    padding: 20px;
+
+    font-family: Arial;
+    display: none;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.npc-name {
+
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 10px;
+
+    background: #222;
+    color: white;
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.dialogue-text {
+
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.dialogue-options button {
+
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.dialogue-options button:hover {
+    background: #388E3C;
+}
+
+.dialogue-top {
+
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+
+}
+
+.npc-portrait {
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 10px;
+
+    border: 4px solid #222;
+
+    object-fit: cover;
+
+}

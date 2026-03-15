@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>English Adventure Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND ANIMATION -->
+    <div class="cloud"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- START MENU -->
+    <div id="startScreen" class="screen active">
+        <h1 class="game-title">English Adventure</h1>
+
+        <button id="startBtn" class="menu-btn">Start Game</button>
+
+        <button id="musicBtn" class="menu-btn music-btn">
+            🎵 Play Music
+        </button>
+
+        <p class="hint">Press ENTER to Start</p>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="screen">
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- QUIZ BOX -->
+    <div id="dialogueBox" class="dialogue-box">
+
+        <div class="dialogue-top">
+
+            <img id="npcPortrait" class="npc-portrait" src="">
+
+            <div>
+
+                <div class="npc-name" id="npcName">
+                    Teacher
+                </div>
+
+                <div class="dialogue-text" id="dialogueText">
+                    Question here
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dialogue-options">
+            <button onclick="answerQuiz('A')" id="optA"></button>
+            <button onclick="answerQuiz('B')" id="optB"></button>
+            <button onclick="answerQuiz('C')" id="optC"></button>
+        </div>
+
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="menuMusic" src="menu-music.mp3" loop></audio>
+    <audio id="clickSound" src="click.mp3"></audio>
+    <audio id="gameMusic" loop>
+        <source src="game.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="quizSound">
+        <source src="quiz.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
